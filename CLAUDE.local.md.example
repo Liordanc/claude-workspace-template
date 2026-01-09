@@ -1,0 +1,23 @@
+# CLAUDE.local.md
+
+Local environment settings and machine-specific paths. This file is gitignored.
+
+## Python Environment
+
+Virtual environment: `.venv/`
+
+## MCP Servers
+
+Active servers (update based on your mcp_config.json):
+- Server 1 (description)
+- Server 2 (description)
+
+## File Paths
+
+- Environment variables: `.env`
+- Skills/SOPs: `.claude/skills/`
+- Temporary files: `tmp/`
+
+## Project-Specific Notes
+
+Add any local configuration notes here.

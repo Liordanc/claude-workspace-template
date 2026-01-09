@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "_comment": "MCP server configurations. Copy from Claude Code settings or add your own.",
+
+    "example_stdio": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["path/to/server"],
+      "env": {
+        "API_KEY": "${EXAMPLE_API_KEY}"
+      },
+      "disabled": true
+    },
+
+    "example_sse": {
+      "type": "sse",
+      "url": "https://your-server.com/sse",
+      "headers": {
+        "Authorization": "Bearer ${EXAMPLE_API_KEY}"
+      },
+      "disabled": true
+    },
+
+    "example_http": {
+      "type": "http",
+      "url": "https://your-server.com/api",
+      "headers": {
+        "x-api-key": "${EXAMPLE_API_KEY}"
+      },
+      "disabled": true
+    }
+  }
+}

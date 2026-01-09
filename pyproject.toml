@@ -1,0 +1,62 @@
+[project]
+name = "claude-workspace"
+version = "1.0.0"
+description = "Claude workspace with MCP runtime, orchestration, and continuity system"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.0.0",
+    "pydantic>=2.0.0",
+    "aiofiles>=23.0.0",
+    "python-dotenv>=1.0.0",
+    "aiohttp>=3.13.2",
+    "requests>=2.32.5",
+]
+
+[project.optional-dependencies]
+tracing = [
+    "autoevals>=0.0.90",
+    "openai>=1.0.0",
+]
+dev = [
+    "black>=24.0.0",
+    "mypy>=1.8.0",
+    "ruff>=0.2.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "types-aiofiles>=23.0.0",
+]
+
+[project.scripts]
+mcp-exec = "runtime.harness:main"
+mcp-generate = "runtime.generate_wrappers:main"
+mcp-discover = "runtime.discover_schemas:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/runtime"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]
